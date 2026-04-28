@@ -1,0 +1,12 @@
+2026-04-28 13:19:49,931 [INFO] [session] 开始登录...
+2026-04-28 13:20:03,730 [INFO] [session] 用户名: 19157661337
+2026-04-28 13:20:05,786 [INFO] [session] 密码已填
+2026-04-28 13:20:07,126 [INFO] [session] 点击登录
+2026-04-28 13:20:13,307 [INFO] [session] 登录成功，已在患者管理页: http://192.168.60.19:18081/lung/user
+2026-04-28 13:20:16,417 [INFO] 开始查找患者: EGFR00001, 关键词: 葛*华
+2026-04-28 13:20:18,489 [INFO] 使用搜索框搜索: 葛*华
+2026-04-28 13:20:22,110 [INFO] 搜索患者完成: 葛*华
+2026-04-28 13:20:24,132 [INFO] 页面共有 0 个患者卡片候选
+2026-04-28 13:20:24,132 [WARNING] 遍历 0 个卡片，未找到: id=EGFR00001, name=葛*华
+2026-04-28 13:20:24,133 [ERROR] 未能找到患者: EGFR00001
+2026-04-28 13:20:25,500 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260428_132024.png

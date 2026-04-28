@@ -1,0 +1,3 @@
+2026-04-27 14:10:33,597 [INFO] Starting auto login...
+2026-04-27 14:10:44,004 [ERROR] Auto login failed: Login failed: still on login page, url=http://192.168.60.19:18081/login
+2026-04-27 14:10:44,266 [ERROR] Login failed screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\login_failed_20260427_141044_004490.png

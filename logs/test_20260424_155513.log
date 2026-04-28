@@ -1,0 +1,4 @@
+2026-04-24 15:55:24,821 [INFO] Opened service plan for 葛*华
+2026-04-24 15:55:55,507 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260424_155555_146806.png
+2026-04-24 15:56:07,933 [INFO] Opened service plan for 葛*华
+2026-04-24 15:56:38,278 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_partial_fill_and_save_20260424_155638_084086.png

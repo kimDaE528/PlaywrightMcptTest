@@ -1,0 +1,9 @@
+2026-04-27 14:17:45,704 [INFO] Starting auto login...
+2026-04-27 14:17:59,183 [INFO] Filled username: 19157661337
+2026-04-27 14:18:01,256 [INFO] Filled password
+2026-04-27 14:18:02,657 [INFO] Clicked login button
+2026-04-27 14:18:05,683 [ERROR] Auto login failed: Locator.is_visible: Unexpected token "=" while parsing css selector ".el-message--error, .ant-message-error, text=用户名或密码错误，text=账号或密码错误". Did you mean to CSS.escape it?
+Call log:
+    - checking visibility of .el-message--error, .ant-message-error, text=用户名或密码错误，text=账号或密码错误
+
+2026-04-27 14:18:06,036 [ERROR] Login failed screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\login_failed_20260427_141805_683862.png

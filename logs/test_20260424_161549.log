@@ -1,0 +1,3 @@
+2026-04-24 16:16:03,634 [INFO] Opened service plan for 葛*华
+2026-04-24 16:16:34,211 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260424_161633_880267.png
+2026-04-24 16:16:39,213 [ERROR] Screenshot failed: Page.screenshot: Target page, context or browser has been closed

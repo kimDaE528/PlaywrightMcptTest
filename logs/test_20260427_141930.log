@@ -1,0 +1,9 @@
+2026-04-27 14:19:31,497 [INFO] Starting auto login...
+2026-04-27 14:19:43,943 [INFO] Filled username: 19157661337
+2026-04-27 14:19:46,017 [INFO] Filled password
+2026-04-27 14:19:47,305 [INFO] Clicked login button
+2026-04-27 14:19:50,341 [ERROR] Auto login failed: Locator.is_visible: Unexpected token "=" while parsing css selector ".el-menu, .ant-menu, nav, [class*='menu'], text=患者管理，text=待办列表". Did you mean to CSS.escape it?
+Call log:
+    - checking visibility of .el-menu, .ant-menu, nav, [class*='menu'], text=患者管理，text=待办列表 >> nth=0
+
+2026-04-27 14:19:50,650 [ERROR] Login failed screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\login_failed_20260427_141950_341539.png

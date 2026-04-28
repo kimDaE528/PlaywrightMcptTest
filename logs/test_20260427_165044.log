@@ -1,0 +1,10 @@
+2026-04-27 16:50:45,438 [INFO] Starting auto login...
+2026-04-27 16:50:56,504 [INFO] Filled username: 19157661337
+2026-04-27 16:50:58,556 [INFO] Filled password
+2026-04-27 16:50:59,864 [INFO] Clicked login button
+2026-04-27 16:51:02,915 [INFO] Login successful, redirected to: http://192.168.60.19:18081/lung/user
+2026-04-27 16:51:03,093 [INFO] Login successful, session saved.
+2026-04-27 16:51:03,477 [INFO] Loaded login session into context.
+2026-04-27 16:51:03,854 [INFO] 导航到患者管理页面: http://192.168.60.19:18081/lung/user
+2026-04-27 16:51:12,662 [INFO] 开始查找患者: EGFR00001, 关键词: 葛*华
+2026-04-27 16:51:23,339 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260427_165122_894916.png

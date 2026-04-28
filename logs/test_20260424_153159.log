@@ -1,0 +1,9 @@
+2026-04-24 15:32:12,198 [INFO] Opened service plan for 葛*华
+2026-04-24 15:32:42,905 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260424_153242_546808.png
+2026-04-24 15:32:52,009 [INFO] Opened service plan for 葛*华
+2026-04-24 15:33:22,298 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_partial_fill_and_save_20260424_153322_171683.png
+2026-04-24 15:34:00,393 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_complete_followup_form_20260424_153400_257905.png
+2026-04-24 15:34:41,258 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_module_one_only_20260424_153441_132400.png
+2026-04-24 15:35:20,126 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_module_two_only_20260424_153519_997990.png
+2026-04-24 15:36:02,031 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_module_three_only_20260424_153601_830498.png
+2026-04-24 15:36:44,172 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_required_field_validation_20260424_153644_044029.png

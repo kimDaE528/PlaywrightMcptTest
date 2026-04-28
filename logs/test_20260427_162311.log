@@ -1,0 +1,10 @@
+2026-04-27 16:23:11,658 [INFO] Cleaned old storage_state.json before test run.
+2026-04-27 16:23:12,743 [INFO] Starting auto login...
+2026-04-27 16:23:25,136 [INFO] Filled username: 19157661337
+2026-04-27 16:23:27,195 [INFO] Filled password
+2026-04-27 16:23:28,489 [INFO] Clicked login button
+2026-04-27 16:23:31,533 [INFO] Login successful, redirected to: http://192.168.60.19:18081/lung/user
+2026-04-27 16:23:31,668 [INFO] Login successful, session saved.
+2026-04-27 16:23:32,058 [INFO] Loaded login session into context.
+2026-04-27 16:23:32,409 [INFO] 开始查找患者: EGFR00001, 关键词: 葛*华
+2026-04-27 16:23:42,261 [ERROR] Screenshot failed: Page.screenshot: Target page, context or browser has been closed

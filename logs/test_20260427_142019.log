@@ -1,0 +1,6 @@
+2026-04-27 14:20:20,434 [INFO] Starting auto login...
+2026-04-27 14:20:31,299 [INFO] Filled username: 19157661337
+2026-04-27 14:20:33,354 [INFO] Filled password
+2026-04-27 14:20:34,659 [INFO] Clicked login button
+2026-04-27 14:20:37,714 [INFO] Login successful, redirected to: http://192.168.60.19:18081/lung/user
+2026-04-27 14:20:37,874 [INFO] Login successful, session saved.

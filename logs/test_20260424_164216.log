@@ -1,0 +1,6 @@
+2026-04-24 16:42:28,327 [WARNING] Auto login failed: Locator.is_visible: Unexpected token "=" while parsing css selector "button:has-text('进入'), button:has-text('开始'), text=进入". Did you mean to CSS.escape it?
+Call log:
+    - checking visibility of button:has-text('进入'), button:has-text('开始'), text=进入 >> button >> nth=0
+
+2026-04-24 16:42:37,059 [INFO] Opened service plan for 葛*华
+2026-04-24 16:42:50,399 [ERROR] Screenshot failed: Page.screenshot: Target page, context or browser has been closed

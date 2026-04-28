@@ -1,0 +1,7 @@
+2026-04-27 16:42:46,966 [INFO] Cleaned old storage_state.json before test run.
+2026-04-27 16:42:48,190 [INFO] Starting auto login...
+2026-04-27 16:42:59,532 [INFO] Filled username: 19157661337
+2026-04-27 16:43:01,590 [INFO] Filled password
+2026-04-27 16:43:02,897 [INFO] Clicked login button
+2026-04-27 16:43:05,937 [ERROR] Auto login failed: Login failed with error: 
+2026-04-27 16:43:06,266 [ERROR] Login failed screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\login_failed_20260427_164305_937074.png

@@ -1,0 +1,6 @@
+2026-04-27 14:18:29,038 [INFO] Starting auto login...
+2026-04-27 14:18:41,888 [INFO] Filled username: 19157661337
+2026-04-27 14:18:43,982 [INFO] Filled password
+2026-04-27 14:18:45,268 [INFO] Clicked login button
+2026-04-27 14:18:48,319 [ERROR] Auto login failed: Login failed: expected patient list/dashboard not found, url=http://192.168.60.19:18081/lung/user
+2026-04-27 14:18:48,609 [ERROR] Login failed screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\login_failed_20260427_141848_319871.png

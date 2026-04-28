@@ -1,0 +1,14 @@
+2026-04-27 17:13:29,162 [INFO] [session] 开始登录...
+2026-04-27 17:13:42,415 [INFO] [session] 用户名: 19157661337
+2026-04-27 17:13:44,486 [INFO] [session] 密码已填
+2026-04-27 17:13:45,754 [INFO] [session] 点击登录
+2026-04-27 17:13:52,129 [INFO] [session] 登录成功，已在患者管理页: http://192.168.60.19:18081/lung/user
+2026-04-27 17:13:52,132 [INFO] 导航到患者管理页面: http://192.168.60.19:18081/lung/user
+2026-04-27 17:13:55,180 [INFO] 开始查找患者: EGFR00001, 关键词: 葛*华
+2026-04-27 17:13:57,229 [INFO] 窗口期用户区域内未找到卡片，使用搜索框搜索: 葛*华
+2026-04-27 17:14:28,260 [ERROR] 搜索患者失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('搜索'), button:has-text('查询')").first
+
+2026-04-27 17:14:28,260 [ERROR] 未能找到患者: EGFR00001
+2026-04-27 17:14:28,659 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260427_171428.png

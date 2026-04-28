@@ -1,0 +1,16 @@
+2026-04-27 14:21:07,849 [INFO] Cleaned old storage_state.json before test run.
+2026-04-27 14:21:08,642 [INFO] Starting auto login...
+2026-04-27 14:21:22,096 [INFO] Filled username: 19157661337
+2026-04-27 14:21:24,182 [INFO] Filled password
+2026-04-27 14:21:25,485 [INFO] Clicked login button
+2026-04-27 14:21:28,543 [INFO] Login successful, redirected to: http://192.168.60.19:18081/lung/user
+2026-04-27 14:21:28,758 [INFO] Login successful, session saved.
+2026-04-27 14:21:29,144 [INFO] Loaded login session into context.
+2026-04-27 14:21:37,197 [INFO] 开始查找患者: EGFR00001 (葛*华)
+2026-04-27 14:21:37,246 [INFO] 窗口期用户列表中未找到，使用搜索框搜索: EGFR00001
+2026-04-27 14:22:08,275 [ERROR] 搜索患者失败: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('搜索'), button:has-text('查询')").first
+
+2026-04-27 14:22:08,276 [ERROR] 未能找到患者: EGFR00001
+2026-04-27 14:22:08,757 [ERROR] Test failed, screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260427_142208_358685.png

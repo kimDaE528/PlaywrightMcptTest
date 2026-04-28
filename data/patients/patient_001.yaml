@@ -1,0 +1,40 @@
+# 模块一
+follow_up_basic_info:
+  follow_up_date: "2026-04-17"
+  survival_status: "生存"
+  medication_continuation: "是"
+  dose_adjustment: "是"
+  dose_adjustment_type: "增量"
+  usage_frequency: 3
+  usage_dose: 10
+  adjustment_reason:
+    - "自行调整"
+
+# 模块二
+survival_quality:
+  ps_score: 2
+  bowel_movement: 2
+  bristol_stool_scale: 2
+  nutritional_status: 3
+  efficacy_evaluation: "是"
+  evaluation_date: "2026-04-17"
+  evaluation_result: "PR"
+
+# 模块三
+adverse_reactions:
+  has_adverse_event: "是"
+  adverse_event_symptoms:
+    - "血液系统反应"
+  blood_system_reaction:
+    - "贫血"
+  ae_start_time_type: "确定时间"
+  ae_start_date: "2026-04-24"
+  ae_severity: 2
+  taken_measures_yes_no: "是"
+  measures_detail:
+    - "调整药物剂量"
+  treatment_plan_impact: "减小剂量"
+  ae_outcome: "已缓解"
+  resolution_date: "2026-04-24"
+
+# 模块四（如果要填，需要补代码没有的字段，或者让代码支持）
