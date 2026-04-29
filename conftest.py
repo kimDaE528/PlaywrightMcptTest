@@ -153,13 +153,11 @@ def page(browser):
         if "login" in pg.url.lower():
             raise RuntimeError(f"登录失败: 仍在登录页, url={pg.url}")
 
-        # 8. 导航到患者管理页
-        patient_url = base_url.rstrip("/") + patient_page_path
-        pg.goto(patient_url)
+        # 8. 登录后默认已在待办列表（包含患者管理页），无需重复 goto，仅等待页面稳定
         pg.wait_for_load_state("networkidle")
         time.sleep(2)
 
-        logger.info(f"[session] 登录成功，已在患者管理页: {patient_url}")
+        logger.info(f"[session] 登录成功，当前页面: {pg.url}")
 
         # 9. 关键：不关闭 pg，yield 出去给测试用
         pg.set_default_timeout(int(os.getenv("DEFAULT_TIMEOUT", "30000")))

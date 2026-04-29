@@ -40,14 +40,6 @@ class PatientManagementPage(BasePage):
         1) 列表中存在 → 直接点击
         2) 列表中不存在 → 搜索 → 点击搜索结果
         """
-        base_url = os.getenv("BASE_URL", "http://192.168.60.19:18081")
-        patient_page_path = os.getenv("PATIENT_PAGE_PATH", "/lung/user")
-        patient_page_url = base_url.rstrip("/") + patient_page_path
-
-        self.page.goto(patient_page_url)
-        self.page.wait_for_load_state("networkidle")
-        time.sleep(2)
-
         search_keyword = keyword or patient_id
         logger.info(f"开始查找患者: {patient_id}, 关键词: {search_keyword}")
 
