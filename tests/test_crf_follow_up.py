@@ -22,7 +22,7 @@ from utils.screenshot_helper import take_screenshot
 logger = logging.getLogger(__name__)
 
 # 系统基础 URL，优先从环境变量读取，默认值为测试环境地址
-BASE_URL = os.getenv("BASE_URL", "http://192.168.60.19:18081")
+BASE_URL = os.getenv("BASE_URL", "https://xinda-test.huimeimt.com/login")
 
 
 class TestCRFFollowUp:
