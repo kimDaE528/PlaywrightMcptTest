@@ -129,7 +129,19 @@ class CRFPage(BasePage):
             self._select_radio_safe("AE结局", data["ae_outcome"])
 
         if "resolution_date" in data:
-            self.pick_date(self.MODULE_ADVERSE_EVENT, data["resolution_date"])
+            logger.info(f"开始填写【缓解/消失时间】 = {data['resolution_date']}")
+            # 根据 HTML 结构，使用 data-code="crf-bloodRemissionDate" 精确定位
+            date_input = self.page.locator('div[data-code="crf-bloodRemissionDate"] input[placeholder*="请选择日期"]').first
+            try:
+                date_input.wait_for(state="visible", timeout=5000)
+                date_input.click()
+                date_input.fill("")
+                date_input.fill(data["resolution_date"])
+                self.page.keyboard.press("Enter")
+                time.sleep(0.5)
+                logger.info(f"【缓解/消失时间】填写成功")
+            except Exception as e:
+                logger.warning(f"填写【缓解/消失时间】失败: {e}")
 
         time.sleep(0.5)
         logger.info("模块三填写完成")
