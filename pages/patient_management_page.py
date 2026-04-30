@@ -157,9 +157,11 @@ class PatientManagementPage(BasePage):
 
     def find_and_enter_next_service_followup(self) -> str:
         """
-        在时间轴上逐步滚动，找到模块全部为「待完成」的「下次服务」随访节点。
-
+        在时间轴上逐步滚动，找到模块全部为「待完成」的随访节点。
+        
         业务规则：
+        - 窗口期用户：优先查找「本次服务」节点，如果不符合条件再查找「下次服务」节点
+        - 非窗口期用户：查找「下次服务」节点
         - 点击节点后表单直接内联展示（不需要页面跳转）
         - 检查模块一、二、三是否全部「待完成」
         - 有任一模块「已完成」→ 继续向右滚动找下一个节点
@@ -168,7 +170,7 @@ class PatientManagementPage(BasePage):
             str: 成功找到并点击的节点标识符（包含日期的文本），用于后续重新定位。
                  失败返回空字符串。
         """
-        logger.info("开始查找「下次服务」状态的随访节点...")
+        logger.info("开始查找符合条件的随访节点（优先本次服务，其次下次服务）...")
 
         self.page.wait_for_load_state("networkidle")
         time.sleep(2)
@@ -200,11 +202,18 @@ class PatientManagementPage(BasePage):
             time.sleep(0.8)
             logger.info(f"滚动到位置 {offset}...")
 
-            # 获取当前可视区域内的「下次服务」元素
+            # 优先查找「本次服务」元素（窗口期用户）
+            current_service_elems = self.page.get_by_text("本次服务").all()
+            logger.info(f"位置 {offset} 找到 {len(current_service_elems)} 个'本次服务'元素")
+
+            # 再查找「下次服务」元素（非窗口期用户或本次服务不符合条件时）
             next_service_elems = self.page.get_by_text("下次服务").all()
             logger.info(f"位置 {offset} 找到 {len(next_service_elems)} 个'下次服务'元素")
 
-            for elem in next_service_elems:
+            # 合并两种节点（本次服务优先）
+            all_service_elems = current_service_elems + next_service_elems
+
+            for elem in all_service_elems:
                 try:
                     # 检查元素是否在可视区域
                     bbox = elem.bounding_box()
@@ -214,22 +223,25 @@ class PatientManagementPage(BasePage):
                     if not (offset <= center_x <= offset + client_width):
                         continue
 
-                    # 向上找包含「随访」或「临时任务」的节点卡片
+                    # 向上找节点卡片（包含随访/临时任务/计划服务日期）
                     current = elem
                     node_card = None
                     node_text = ""
-                    for _ in range(4):
+                    for _ in range(5):
                         parent = current.locator("xpath=..")
                         if parent.count() == 0:
                             break
                         pt = parent.inner_text()
-                        if "随访" in pt or "临时任务" in pt:
+                        # 匹配包含「随访」或「临时任务」或「计划服务日期」的卡片
+                        if "随访" in pt or "临时任务" in pt or "计划服务日期" in pt:
                             node_card = parent
                             node_text = pt
+                            logger.debug(f"找到节点卡片: {node_text[:60]}")
                             break
                         current = parent
 
                     if not node_card:
+                        logger.debug(f"未找到符合条件的节点卡片，跳过")
                         continue
 
                     # 用节点文字去重，避免重复尝试同一节点
@@ -360,16 +372,17 @@ class PatientManagementPage(BasePage):
                     if not (offset <= center_x <= offset + client_width):
                         continue
                     
-                    # 向上找包含「随访」或「临时任务」的节点卡片
+                    # 向上找节点卡片（包含随访/临时任务/计划服务日期）
                     current = elem
                     node_card = None
                     node_text = ""
-                    for _ in range(4):
+                    for _ in range(5):
                         parent = current.locator("xpath=..")
                         if parent.count() == 0:
                             break
                         pt = parent.inner_text()
-                        if "随访" in pt or "临时任务" in pt:
+                        # 匹配包含「随访」或「临时任务」或「计划服务日期」的卡片
+                        if "随访" in pt or "临时任务" in pt or "计划服务日期" in pt:
                             node_card = parent
                             node_text = pt
                             break
@@ -383,6 +396,11 @@ class PatientManagementPage(BasePage):
                     if node_id in tried_nodes:
                         continue
                     tried_nodes.add(node_id)
+                    
+                    # 验证节点文本是否包含目标日期（防止匹配到邻近节点）
+                    if date_keyword not in node_text:
+                        logger.debug(f"节点不包含目标日期 {date_keyword}，跳过: {node_text[:40]}")
+                        continue
                     
                     # 点击节点
                     node_card.scroll_into_view_if_needed()
