@@ -66,7 +66,8 @@ class CRFPage(BasePage):
         if "ps_score" in data:
             score_map = {0: "0分", 1: "1分", 2: "2分", 3: "3分", 4: "4分"}
             label = score_map.get(data["ps_score"], f"{data['ps_score']}分")
-            self._select_radio_safe("PS评分", label)
+            # 匹配"目前一般状态（PS）评分"或"PS评分"
+            self._select_radio_safe("目前一般状态（PS）评分", label)
 
         if "bowel_movement" in data:
             self._fill_text_safe("排便", str(data["bowel_movement"]))

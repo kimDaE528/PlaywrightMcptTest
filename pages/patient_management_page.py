@@ -6,6 +6,7 @@
 # ============================================
 
 import os
+import re
 import logging
 import time
 
@@ -36,9 +37,9 @@ class PatientManagementPage(BasePage):
 
     def find_and_open_patient(self, patient_id: str, keyword: str = None):
         """
-        查找并选择患者。
-        1) 列表中存在 → 直接点击
-        2) 列表中不存在 → 搜索 → 点击搜索结果
+        查找并选择患者（自动判断窗口期/非窗口期）。
+        1) 窗口期：列表中直接显示【本次服务】患者，直接点击
+        2) 非窗口期：列表为空，自动搜索后显示【下次服务】患者
         """
         search_keyword = keyword or patient_id
         logger.info(f"开始查找患者: {patient_id}, 关键词: {search_keyword}")
@@ -46,22 +47,7 @@ class PatientManagementPage(BasePage):
         self.wait_for_selector("text=窗口期用户", timeout=10000)
         time.sleep(2)
 
-        # 定位窗口期用户区域
-        try:
-            header = self.page.get_by_text("窗口期用户").first
-            window_period_area = header.locator(
-                "xpath=ancestor::div[contains(@class,'window-period') or contains(@class,'left-panel') or contains(@class,'sidebar')]"
-            ).first
-            if not window_period_area.is_visible(timeout=3000):
-                window_period_area = self.page.locator(
-                    ".window-period-users, .window-period, .left-panel, .sidebar"
-                ).first
-        except Exception:
-            window_period_area = self.page.locator(
-                ".window-period-users, .window-period, .left-panel, .sidebar"
-            ).first
-
-        # 先尝试在列表中直接找
+        # 先尝试在列表中直接找（窗口期逻辑）
         patient_card = self._find_patient_card_in_list(patient_id, patient_name=search_keyword)
         if patient_card:
             logger.info(f"在窗口期用户列表中直接找到患者: {patient_id}")
@@ -70,6 +56,7 @@ class PatientManagementPage(BasePage):
             time.sleep(2)
             return True
 
+        # 列表中不存在，执行搜索（非窗口期逻辑）
         logger.info(f"列表中未找到 {patient_id}，执行搜索")
         search_success = self._search_patient(search_keyword)
         if not search_success:
@@ -78,7 +65,7 @@ class PatientManagementPage(BasePage):
 
         time.sleep(2)
 
-        # 搜索后点击左侧窗口期用户区域的卡片
+        # 搜索后点击患者卡片
         result_card = self._find_patient_card_in_list(patient_id, patient_name=search_keyword)
         if result_card:
             result_card.click()
@@ -168,7 +155,7 @@ class PatientManagementPage(BasePage):
     # 随访节点定位与校验
     # ==========================================
 
-    def find_and_enter_next_service_followup(self) -> bool:
+    def find_and_enter_next_service_followup(self) -> str:
         """
         在时间轴上逐步滚动，找到模块全部为「待完成」的「下次服务」随访节点。
 
@@ -176,6 +163,10 @@ class PatientManagementPage(BasePage):
         - 点击节点后表单直接内联展示（不需要页面跳转）
         - 检查模块一、二、三是否全部「待完成」
         - 有任一模块「已完成」→ 继续向右滚动找下一个节点
+        
+        Returns:
+            str: 成功找到并点击的节点标识符（包含日期的文本），用于后续重新定位。
+                 失败返回空字符串。
         """
         logger.info("开始查找「下次服务」状态的随访节点...")
 
@@ -186,7 +177,7 @@ class PatientManagementPage(BasePage):
         scroll_container = self._find_timeline_container()
         if not scroll_container:
             logger.warning("未找到时间轴容器")
-            return False
+            return ""
 
         container_handle = scroll_container.element_handle()
 
@@ -201,7 +192,7 @@ class PatientManagementPage(BasePage):
 
         step = 300
         max_scroll = max(0, scroll_width - client_width)
-        tried_nodes = set()  # 记录已尝试的节点，避免重复
+        tried_nodes = set()  # 记录已尝试的节点，避免重复点击同一节点
 
         # 3. 逐步横向滚动
         for offset in range(0, max_scroll + step, step):
@@ -223,7 +214,7 @@ class PatientManagementPage(BasePage):
                     if not (offset <= center_x <= offset + client_width):
                         continue
 
-                    # 向上找包含「随访」的节点卡片
+                    # 向上找包含「随访」或「临时任务」的节点卡片
                     current = elem
                     node_card = None
                     node_text = ""
@@ -232,7 +223,7 @@ class PatientManagementPage(BasePage):
                         if parent.count() == 0:
                             break
                         pt = parent.inner_text()
-                        if "随访" in pt:
+                        if "随访" in pt or "临时任务" in pt:
                             node_card = parent
                             node_text = pt
                             break
@@ -244,6 +235,7 @@ class PatientManagementPage(BasePage):
                     # 用节点文字去重，避免重复尝试同一节点
                     node_id = node_text[:60].strip()
                     if node_id in tried_nodes:
+                        logger.debug(f"跳过已尝试的节点: {node_id[:30]}")
                         continue
                     tried_nodes.add(node_id)
 
@@ -258,7 +250,11 @@ class PatientManagementPage(BasePage):
                     # 检查模块状态
                     if self._check_modules_all_pending():
                         logger.info("该节点全部模块【待完成】，符合条件，开始填报")
-                        return True
+                        # 提取日期关键词用于后续重新定位（查找 YYYY-MM-DD 格式）
+                        date_match = re.search(r"\d{4}-\d{2}-\d{2}", node_id)
+                        date_keyword = date_match.group() if date_match else node_id[:30]
+                        logger.info(f"提取节点日期关键词: {date_keyword}")
+                        return date_keyword
                     else:
                         logger.warning("该节点有模块【已完成】，继续查找下一个...")
                         # 不需要回退/关闭，直接继续 for 循环找下一个节点
@@ -270,6 +266,137 @@ class PatientManagementPage(BasePage):
             logger.info(f"位置 {offset} 无符合节点，继续滚动...")
 
         logger.error(f"遍历 {len(tried_nodes)} 个节点，未找到全部待完成的随访节点")
+        return ""
+
+    def relocate_to_target_node(self, patient_id: str, keyword: str, date_keyword: str, need_search: bool = False) -> bool:
+        """
+        提交刷新后重新定位到目标节点。
+        
+        Args:
+            patient_id: 患者编号
+            keyword: 患者姓名/编号关键词
+            date_keyword: 日期关键词（用于定位目标节点）
+            need_search: 是否需要搜索（非窗口期为 True，窗口期为 False）
+        
+        Returns:
+            bool: 是否成功定位
+        """
+        logger.info(f"重新定位到目标节点: patient={patient_id}, date={date_keyword}, need_search={need_search}")
+        
+        # 等待页面加载完成
+        self.page.wait_for_load_state("networkidle")
+        time.sleep(2)
+        
+        # 非窗口期需要重新搜索
+        if need_search:
+            logger.info(f"非窗口期患者，重新搜索: {keyword}")
+            search_success = self._search_patient(keyword)
+            if not search_success:
+                logger.error(f"重新搜索患者失败: {keyword}")
+                return False
+            time.sleep(2)
+        
+        # 点击患者卡片（窗口期直接点，非窗口期搜索后点）
+        patient_card = self._find_patient_card_in_list(patient_id, patient_name=keyword)
+        if not patient_card:
+            logger.error(f"未找到患者卡片: {patient_id}")
+            return False
+        
+        patient_card.click()
+        self.page.wait_for_load_state("networkidle")
+        time.sleep(2)
+        
+        # 重新定位到目标节点
+        return self.relocate_to_service_node(date_keyword)
+
+    def relocate_to_service_node(self, date_keyword: str) -> bool:
+        """
+        通过日期关键词重新定位到目标随访节点。
+        用于模块提交后重新回到同一节点填写后续模块。
+        
+        Args:
+            date_keyword: 计划服务日期关键词，如 "2026-05-01"
+        
+        Returns:
+            bool: 是否成功定位
+        """
+        logger.info(f"重新定位到服务节点: {date_keyword}")
+        
+        self.page.wait_for_load_state("networkidle")
+        time.sleep(2)
+        
+        # 定位时间轴容器
+        scroll_container = self._find_timeline_container()
+        if not scroll_container:
+            logger.warning("未找到时间轴容器")
+            return False
+        
+        container_handle = scroll_container.element_handle()
+        
+        try:
+            scroll_width = self.page.evaluate("el => el.scrollWidth", container_handle)
+            client_width = self.page.evaluate("el => el.clientWidth", container_handle)
+        except Exception:
+            scroll_width = 2000
+            client_width = 500
+        
+        step = 300
+        max_scroll = max(0, scroll_width - client_width)
+        tried_nodes = set()  # 记录已尝试的节点，避免重复
+        
+        # 逐步滚动查找包含日期的节点
+        for offset in range(0, max_scroll + step, step):
+            self.page.evaluate(f"el => el.scrollLeft = {offset}", container_handle)
+            time.sleep(0.5)
+            
+            # 查找包含该日期的元素
+            date_elems = self.page.get_by_text(date_keyword).all()
+            for elem in date_elems:
+                try:
+                    bbox = elem.bounding_box()
+                    if not bbox:
+                        continue
+                    center_x = bbox["x"] + bbox["width"] / 2
+                    if not (offset <= center_x <= offset + client_width):
+                        continue
+                    
+                    # 向上找包含「随访」或「临时任务」的节点卡片
+                    current = elem
+                    node_card = None
+                    node_text = ""
+                    for _ in range(4):
+                        parent = current.locator("xpath=..")
+                        if parent.count() == 0:
+                            break
+                        pt = parent.inner_text()
+                        if "随访" in pt or "临时任务" in pt:
+                            node_card = parent
+                            node_text = pt
+                            break
+                        current = parent
+                    
+                    if not node_card:
+                        continue
+                    
+                    # 用节点文字去重，避免重复尝试同一节点
+                    node_id = node_text[:60].strip()
+                    if node_id in tried_nodes:
+                        continue
+                    tried_nodes.add(node_id)
+                    
+                    # 点击节点
+                    node_card.scroll_into_view_if_needed()
+                    time.sleep(0.5)
+                    node_card.click()
+                    time.sleep(2)
+                    
+                    logger.info(f"成功定位到节点: {date_keyword}")
+                    return True
+                        
+                except Exception:
+                    continue
+        
+        logger.error(f"未找到包含日期 {date_keyword} 的节点")
         return False
 
     def _find_timeline_container(self):
@@ -290,6 +417,24 @@ class PatientManagementPage(BasePage):
 
         # body 兜底
         return self.page.locator("body").first
+
+    def expand_module(self, module_name: str):
+        """
+        展开指定模块（点击左侧箭头）。
+        模块二、三默认折叠，需要点击展开后再填写。
+        
+        Args:
+            module_name: 模块名称，如 "模块二：患者生存质量"
+        """
+        logger.info(f"展开模块: {module_name}")
+        try:
+            header = self.page.get_by_text(module_name, exact=False).first
+            if header.count() > 0:
+                header.click()
+                time.sleep(0.5)
+                logger.info(f"已展开模块: {module_name}")
+        except Exception as e:
+            logger.warning(f"展开模块失败: {module_name}, {e}")
 
     def _check_modules_all_pending(self) -> bool:
         """
