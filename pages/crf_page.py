@@ -135,10 +135,21 @@ class CRFPage(BasePage):
 
     # ── 提交与断言 ──
     def submit_module(self, module_name: str):
-        buttons = self.page.locator("button").all()
-        for btn in buttons:
+        """
+        点击模块底部的【提交】按钮。
+        按钮可能在视口外，先滚动到底部再定位。
+        """
+        # 先滚动到页面底部，确保按钮可见
+        self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        time.sleep(0.5)
+
+        # 策略 1: get_by_text 直接匹配"提交"
+        for exact in [False, True]:
             try:
-                if "提交" in btn.inner_text() and btn.is_visible():
+                btn = self.page.get_by_text("提交", exact=exact).first
+                if self._safe_count(btn) > 0:
+                    btn.scroll_into_view_if_needed()
+                    time.sleep(0.3)
                     btn.click()
                     time.sleep(1)
                     logger.info(f"模块「{module_name}」已提交")
@@ -146,13 +157,50 @@ class CRFPage(BasePage):
             except Exception:
                 continue
 
-        for text in ["保存", "确认", "Submit"]:
-            btn = self.page.locator(f"button:has-text('{text}')").first
-            if self._safe_count(btn) > 0 and btn.is_visible():
+        # 策略 2: locator("button:has-text('提交')")
+        try:
+            btn = self.page.locator("button:has-text('提交')").first
+            if self._safe_count(btn) > 0:
+                btn.scroll_into_view_if_needed()
+                time.sleep(0.3)
                 btn.click()
                 time.sleep(1)
-                logger.info(f"模块「{module_name}」已{text}")
+                logger.info(f"模块「{module_name}」已提交")
                 return
+        except Exception:
+            pass
+
+        # 策略 3: 遍历所有 button，匹配"提"字（兼容"提 交"带空格的情况）
+        try:
+            buttons = self.page.locator("button").all()
+            for btn in buttons:
+                try:
+                    text = btn.inner_text()
+                    if "提" in text and "交" in text:
+                        btn.scroll_into_view_if_needed()
+                        time.sleep(0.3)
+                        btn.click()
+                        time.sleep(1)
+                        logger.info(f"模块「{module_name}」已提交")
+                        return
+                except Exception:
+                    continue
+        except Exception:
+            pass
+
+        # 策略 4: fallback 到"保存"按钮
+        for text in ["保存", "确认"]:
+            try:
+                btn = self.page.get_by_text(text, exact=False).first
+                if self._safe_count(btn) > 0:
+                    btn.scroll_into_view_if_needed()
+                    time.sleep(0.3)
+                    btn.click()
+                    time.sleep(1)
+                    logger.info(f"模块「{module_name}」已{text}")
+                    return
+            except Exception:
+                continue
 
         raise RuntimeError(f"找不到模块「{module_name}」的提交按钮")
 
