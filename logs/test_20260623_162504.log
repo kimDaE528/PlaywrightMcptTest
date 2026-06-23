@@ -1,0 +1,19 @@
+2026-06-23 16:25:05,438 [INFO] [session] 开始登录...
+2026-06-23 16:25:11,676 [INFO] [session] 点击登录
+2026-06-23 16:25:16,714 [INFO] [session] 登录成功，当前页面: https://pmp-test.huimeimt.com/hm-admin-web/index
+2026-06-23 16:25:16,735 [WARNING] 未找到患者卡片: id=EGFR00001, name=葛*华
+2026-06-23 16:25:16,736 [INFO] 患者类型: 非窗口期, need_search=True
+2026-06-23 16:25:16,736 [INFO] 开始查找患者: EGFR00001, 关键词: 葛*华
+2026-06-23 16:25:27,284 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260623_162526.png
+2026-06-23 16:25:27,286 [INFO] [导航] 开始点击菜单...
+2026-06-23 16:25:32,830 [WARNING] [导航] 当前 URL 不匹配: https://pmp-test.huimeimt.com/hm-admin-web/index
+2026-06-23 16:25:32,830 [INFO] [测试] 生成测试数据: {'name': 'auto_0623', 'desc': '自动化测试_0623', 'status': '启用'}
+2026-06-23 16:25:32,830 [INFO] [新增] 开始新增分类: auto_0623
+2026-06-23 16:25:36,961 [ERROR] [新增] 弹窗内所有按钮: ['确 定', '取 消']
+2026-06-23 16:25:37,068 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_add_category_and_verify_20260623_162536.png
+2026-06-23 16:25:37,070 [INFO] [导航] 开始点击菜单...
+2026-06-23 16:26:13,171 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_search_by_status_20260623_162613.png
+2026-06-23 16:26:15,302 [INFO] 登录成功，当前页面: https://pmp-test.huimeimt.com/hm-admin-web/plat/knowledge/knowledge-category
+2026-06-23 16:26:15,308 [INFO] 页面标题: 惠每管理平台 - 科普宣教分类
+2026-06-23 16:26:17,447 [INFO] 当前 URL: https://pmp-test.huimeimt.com/hm-admin-web/plat/knowledge/knowledge-category
+2026-06-23 16:26:17,451 [INFO] 页面标题: 惠每管理平台 - 科普宣教分类

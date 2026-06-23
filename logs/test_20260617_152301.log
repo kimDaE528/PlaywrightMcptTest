@@ -1,0 +1,5 @@
+2026-06-17 15:23:04,534 [INFO] [session] 开始登录...
+2026-06-17 15:23:16,853 [INFO] [session] 用户名: 19157661337
+2026-06-17 15:23:18,918 [INFO] [session] 密码已填
+2026-06-17 15:23:20,200 [INFO] [session] 点击登录
+2026-06-17 15:23:23,216 [ERROR] [session] 登录失败: Locator.is_visible: Target page, context or browser has been closed

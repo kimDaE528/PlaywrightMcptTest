@@ -149,9 +149,9 @@ def page(browser):
       9. yield page 给测试使用
     """
     # 从环境变量读取配置
-    base_url = os.getenv("BASE_URL", "https://xinda-test.huimeimt.com/login")
-    username = os.getenv("LOGIN_USERNAME", "19157661337")
-    password = os.getenv("LOGIN_PASSWORD", "123456")
+    base_url = os.getenv("BASE_URL", "https://pmp-test.huimeimt.com/hm-admin-web/login")
+    username = os.getenv("LOGIN_USERNAME", "admin")
+    password = os.getenv("LOGIN_PASSWORD", "admin123")
     patient_page_path = os.getenv("PATIENT_PAGE_PATH", "/lung/user")
 
     # 创建浏览器上下文（独立于其他上下文）
@@ -169,38 +169,14 @@ def page(browser):
         pg.wait_for_load_state("networkidle")
         time.sleep(3)
 
-        # 2. 欢迎页：点击"进入"或"开始"按钮
-        enter_btn = pg.locator("button:has-text('进入'), button:has-text('开始')").first
-        if enter_btn.is_visible(timeout=3000):
-            enter_btn.click()
-            time.sleep(2)
-
-        # 3. 等待登录表单加载
+        # 2. 等待登录表单加载（新网站默认已填充账号密码）
         pg.wait_for_selector(
-            "input[placeholder*='手机'], input[placeholder*='账号'], input[type='text']",
+            "button:has-text('登录')",
             timeout=15000,
         )
         time.sleep(1)
 
-        # 4. 填写用户名（使用 type 模拟人工输入）
-        username_input = pg.locator(
-            "input[placeholder*='手机'], input[placeholder*='账号'], input[type='text']"
-        ).first
-        username_input.click()
-        username_input.fill("")
-        username_input.type(username, delay=100)  # delay=100 表示每个字符间隔 100ms
-        logger.info(f"[session] 用户名: {username}")
-        time.sleep(1)
-
-        # 5. 填写密码
-        password_input = pg.locator("input[type='password'], input[placeholder*='密码']").first
-        password_input.click()
-        password_input.fill("")
-        password_input.type(password, delay=100)
-        logger.info("[session] 密码已填")
-        time.sleep(1)
-
-        # 6. 点击登录按钮
+        # 3. 直接点击登录按钮（网站默认已填写账号密码）
         login_btn = pg.locator("button:has-text('登录')").first
         if not login_btn.is_visible(timeout=3000):
             login_btn = pg.locator("button[type='submit']").first
@@ -258,7 +234,7 @@ def page(browser):
 @pytest.fixture(scope="function", autouse=True)
 def reset_page(page):
     """
-    用途：确保每个测试开始前都在患者管理页
+    用途：确保每个测试开始前都在登录后的主页
     
     为什么需要：
       - 上一个测试可能导航到了其他页面
@@ -267,14 +243,12 @@ def reset_page(page):
     
     autouse=True：自动应用到所有测试函数，无需手动声明
     """
-    base_url = os.getenv("BASE_URL", "http://192.168.60.19:18081")
-    patient_page_path = os.getenv("PATIENT_PAGE_PATH", "/lung/user")
-    patient_url = base_url.rstrip("/") + patient_page_path
-
-    # 如果当前不在患者管理页，导航回去
-    if "/lung/user" not in page.url:
-        logger.info(f"[reset] 导航回患者管理页")
-        page.goto(patient_url)
+    base_url = os.getenv("BASE_URL", "https://pmp-test.huimeimt.com/hm-admin-web/login")
+    # 新项目登录后默认在主页，不需要强制跳转
+    # 如果当前在登录页，说明未登录或已退出，需要重新登录
+    if "login" in page.url.lower():
+        logger.info(f"[reset] 检测到登录页，刷新页面")
+        page.reload()
         page.wait_for_load_state("networkidle")
         time.sleep(2)
 

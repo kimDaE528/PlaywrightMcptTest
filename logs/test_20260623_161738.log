@@ -1,0 +1,17 @@
+2026-06-23 16:17:40,463 [INFO] [session] 开始登录...
+2026-06-23 16:17:46,559 [INFO] [session] 点击登录
+2026-06-23 16:17:51,593 [INFO] [session] 登录成功，当前页面: https://pmp-test.huimeimt.com/hm-admin-web/index
+2026-06-23 16:17:51,615 [WARNING] 未找到患者卡片: id=EGFR00001, name=葛*华
+2026-06-23 16:17:51,615 [INFO] 患者类型: 非窗口期, need_search=True
+2026-06-23 16:17:51,615 [INFO] 开始查找患者: EGFR00001, 关键词: 葛*华
+2026-06-23 16:18:02,185 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_fill_full_crf_form_success_20260623_161801.png
+2026-06-23 16:18:02,189 [INFO] [导航] 开始点击菜单...
+2026-06-23 16:18:07,678 [WARNING] [导航] 当前 URL 不匹配: https://pmp-test.huimeimt.com/hm-admin-web/plat/knowledge/knowledge-category
+2026-06-23 16:18:07,678 [INFO] [测试] 生成测试数据: {'name': 'auto_0623', 'desc': '自动化测试_0623', 'status': '启用'}
+2026-06-23 16:18:07,678 [INFO] [新增] 开始新增分类: auto_0623
+2026-06-23 16:18:12,357 [ERROR] [新增] 弹窗内所有按钮: ['确 定', '取 消']
+2026-06-23 16:18:12,467 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_add_category_and_verify_20260623_161812.png
+2026-06-23 16:18:12,471 [INFO] [导航] 开始点击菜单...
+2026-06-23 16:18:43,067 [ERROR] Screenshot saved: D:\Environment\pythonWorkspace\PlaywrightMcptTest\screenshots\test_search_by_status_20260623_161842.png
+2026-06-23 16:18:45,281 [ERROR] Screenshot failed: Page.screenshot: Target page, context or browser has been closed
+2026-06-23 16:18:47,484 [ERROR] Screenshot failed: Page.screenshot: Target page, context or browser has been closed
